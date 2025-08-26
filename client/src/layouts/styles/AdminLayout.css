@@ -1,0 +1,172 @@
+/* ===========================
+   Admin Layout Base
+=========================== */
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ===========================
+   Sidebar
+=========================== */
+.sidebar {
+    background-color: #2e86de;
+    color: white;
+    width: 240px;
+    padding: 1.5rem 1rem;
+    display: flex;
+    flex-direction: column;
+    transition: width 0.3s ease;
+}
+
+.sidebar h2 {
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+    text-align: center;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+.sidebar nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar nav ul li {
+    margin-bottom: 1rem;
+}
+
+.sidebar nav a {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 0.75rem;
+    border-radius: 6px;
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background 0.2s;
+}
+
+.sidebar nav a:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.sidebar nav a.active {
+    background-color: rgba(255, 255, 255, 0.35);
+}
+
+/* Icon + Label inside link */
+.sidebar nav a .icon {
+    font-size: 1.2rem;
+    min-width: 20px;
+    text-align: center;
+}
+
+.sidebar nav a .label {
+    white-space: nowrap;
+}
+
+/* ===========================
+   Collapsed Sidebar
+=========================== */
+.sidebar-collapsed .sidebar {
+    width: 70px;
+    padding: 1.5rem 0.5rem;
+}
+
+.sidebar-collapsed .sidebar h2 {
+    display: none;
+}
+
+.sidebar-collapsed .sidebar nav a {
+    justify-content: center;
+    gap: 0;
+    /* no gap since label hidden */
+}
+
+.sidebar-collapsed .sidebar nav a .label {
+    display: none;
+}
+
+/* ===========================
+   Logout Button
+=========================== */
+.logout-button {
+    margin-top: auto;
+    padding: 0.6rem 1rem;
+    background-color: #e74c3c;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.logout-button:hover {
+    background-color: #c0392b;
+}
+
+.sidebar-collapsed .logout-button {
+    justify-content: center;
+}
+
+.sidebar-collapsed .logout-button span {
+    display: none;
+}
+
+/* ===========================
+   Content Area
+=========================== */
+.content {
+    flex: 1;
+    padding: 2rem 3rem;
+    background-color: #f4f6f8;
+    overflow-y: auto;
+}
+
+/* ===========================
+   Responsive Sidebar
+=========================== */
+.hamburger {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: white;
+    cursor: pointer;
+    margin-left: auto;
+}
+
+@media (max-width: 768px) {
+    .admin-layout {
+        flex-direction: column;
+    }
+
+    .hamburger {
+        display: block;
+    }
+
+    .sidebar {
+        position: absolute;
+        left: 0;
+        top: 0;
+        height: 100%;
+        z-index: 1000;
+        transform: translateX(0);
+    }
+
+    .sidebar-collapsed .sidebar {
+        transform: translateX(-100%);
+    }
+
+    .content {
+        padding: 1rem;
+    }
+}

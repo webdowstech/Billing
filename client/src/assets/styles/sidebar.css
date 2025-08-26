@@ -1,0 +1,250 @@
+/* General Layout */
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+    font-family: "Poppins", sans-serif;
+    background: #f9fafb;
+}
+
+.sidebar {
+    width: 240px;
+    background: #1e293b;
+    color: #cbd5e1;
+    display: flex;
+    flex-direction: column;
+    transition: width 0.3s ease;
+    /* was overflow: hidden; -> allow vertical scroll for tall menus */
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.sidebar.collapsed {
+    width: 70px;
+}
+
+/* Sidebar Header */
+.sidebar-header {
+    font-size: 18px;
+    font-weight: 600;
+    color: #38bdf8;
+    text-align: center;
+    margin: 20px 0;
+    white-space: nowrap;
+    transition: opacity 0.3s ease;
+}
+
+.sidebar.collapsed .sidebar-header {
+    opacity: 0;
+}
+
+/* Sidebar User */
+.sidebar-user {
+    text-align: center;
+    margin-bottom: 20px;
+    transition: opacity 0.3s ease;
+}
+
+.sidebar-user p {
+    margin: 0;
+    font-weight: 500;
+    color: #fff;
+}
+
+.sidebar-user small {
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+.sidebar.collapsed .sidebar-user {
+    opacity: 0;
+}
+
+/* Sidebar Menu */
+.sidebar-menu ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar-menu li {
+    margin-bottom: 5px;
+}
+
+.nav-link,
+.submenu-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 15px;
+    /* unified padding */
+    font-size: 14px;
+    border-radius: 6px;
+    text-decoration: none;
+    color: inherit;
+    width: 100%;
+    transition: background 0.2s, color 0.2s;
+}
+
+.nav-link:hover,
+.submenu-toggle:hover {
+    background: #334155;
+    color: #fff;
+}
+
+/* Active link highlight */
+.nav-link.active {
+    background: #38bdf8;
+    color: #fff;
+}
+
+/* Ensure icons remain visible when collapsed */
+.sidebar.collapsed .nav-link span {
+    display: none;
+}
+
+/* Submenu */
+.submenu {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    padding-left: 20px;
+}
+
+/* Allow long submenus to expand fully */
+.submenu.open {
+    max-height: 999px;
+    /* effectively 'auto' for the transition */
+}
+
+.submenu li {
+    margin: 5px 0;
+}
+
+.submenu .nav-link {
+    font-size: 13px;
+}
+
+/* Chevron animation */
+.chevron {
+    margin-left: auto;
+    transition: transform 0.3s ease;
+}
+
+.chevron.rotate {
+    transform: rotate(180deg);
+}
+
+/* Logout button */
+.logout-btn {
+    margin-top: auto;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 15px;
+    background: #ef4444;
+    border: none;
+    border-radius: 6px;
+    color: #fff;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.logout-btn:hover {
+    background: #dc2626;
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.topbar {
+    background: #fff;
+    border-bottom: 1px solid #e5e7eb;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.hamburger {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.topbar-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+/* --- Enhancements --- */
+
+/* ensure submenu parent isn't faded / clickable */
+.sidebar .submenu-toggle {
+    opacity: 1;
+    color: inherit;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 10px 15px;
+    /* match nav-link */
+    border: none;
+    background: transparent;
+}
+
+/* highlight when any child is active or submenu is open */
+.sidebar .submenu-toggle.active-parent,
+.sidebar .submenu-toggle.open {
+    background: var(--sidebar-active-bg, rgba(255, 255, 255, 0.08));
+    color: var(--sidebar-active-fg, #fff);
+}
+
+.sidebar .submenu-toggle.active-parent svg,
+.sidebar .submenu-toggle.open svg {
+    color: #fff;
+}
+
+/* optional: make the submenu links indented with a guide line */
+.sidebar .submenu {
+    margin-left: 8px;
+    border-left: 2px solid rgba(255, 255, 255, 0.08);
+    padding-left: 6px;
+}
+
+/* rotate chevron when open/active */
+.sidebar .submenu-toggle .chevron.rotate {
+    transform: rotate(180deg);
+    transition: transform 0.2s ease;
+}
+
+/* hide submenu and chevron when collapsed */
+.sidebar.collapsed .submenu {
+    display: none;
+}
+
+.sidebar.collapsed .submenu-toggle .chevron {
+    display: none;
+}
+
+/* Keyboard/focus accessibility */
+.nav-link:focus-visible,
+.submenu-toggle:focus-visible,
+.logout-btn:focus-visible {
+    outline: 2px solid #38bdf8;
+    outline-offset: 2px;
+    border-radius: 6px;
+}
+
+/* Submenu active child style */
+.submenu .nav-link.active {
+    background: rgba(56, 189, 248, 0.18);
+    color: #fff;
+}

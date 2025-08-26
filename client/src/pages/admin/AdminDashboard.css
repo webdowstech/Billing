@@ -1,0 +1,63 @@
+/* client/src/styles/AdminDashboard.css */
+
+.dashboard-container {
+    padding: 20px;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.dashboard-container h2 {
+    margin-bottom: 20px;
+    font-size: 24px;
+    color: #2c3e50;
+}
+
+/* ✅ Summary Cards */
+.summary-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+/* ✅ Charts Grid */
+.chart-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.chart-grid .wide {
+    grid-column: span 2;
+}
+
+/* ✅ Error text */
+.error-text {
+    color: #e74c3c;
+    font-weight: 500;
+    margin: 10px 0;
+}
+
+/* ✅ Reusable card styling */
+.card {
+    background: #fff;
+    padding: 18px;
+    border-radius: 12px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+}
+
+/* ✅ Responsive tweaks */
+@media (max-width: 768px) {
+    .chart-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .chart-grid .wide {
+        grid-column: span 1;
+    }
+}

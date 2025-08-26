@@ -1,0 +1,132 @@
+.efm-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.efm-modal {
+    width: 600px;
+    max-width: 92vw;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+}
+
+.efm-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.efm-header h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.efm-close {
+    font-size: 22px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.efm-form {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.efm-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+@media (max-width: 640px) {
+    .efm-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.efm-field span {
+    display: block;
+    font-size: 12px;
+    color: #475569;
+    margin-bottom: 6px;
+}
+
+.efm-field input {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+    outline: none;
+}
+
+.efm-field input:focus {
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, .15);
+}
+
+.efm-perms span {
+    display: block;
+    font-size: 12px;
+    color: #475569;
+    margin-bottom: 6px;
+}
+
+.efm-perm-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.efm-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    background: #f1f5f9;
+    border-radius: 999px;
+    border: 1px solid #e2e8f0;
+    font-size: 12px;
+}
+
+.efm-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.efm-btn {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.efm-cancel {
+    background: #e2e8f0;
+    color: #0f172a;
+}
+
+.efm-save {
+    background: #22c55e;
+    color: #fff;
+}
+
+.efm-save:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}

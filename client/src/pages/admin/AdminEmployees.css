@@ -1,0 +1,182 @@
+/* ===========================
+   Container & Layout
+=========================== */
+.admin-employees-container,
+.ae-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    margin-bottom: 20px;
+    font-family: "Poppins", sans-serif;
+}
+
+/* ===========================
+   Header Section
+=========================== */
+.ae-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.ae-header h2 {
+    font-size: 22px;
+    font-weight: 600;
+    color: #0f172a;
+    /* Slate-900 */
+    margin: 0;
+}
+
+.ae-actions-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* ===========================
+   Search Bar
+=========================== */
+.ae-search {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+    font-size: 14px;
+    transition: border 0.2s, box-shadow 0.2s;
+}
+
+.ae-search:focus {
+    outline: none;
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.3);
+}
+
+/* ===========================
+   Buttons
+=========================== */
+.ae-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+.ae-btn-primary {
+    background: #38bdf8;
+    color: #fff;
+}
+
+.ae-btn-primary:hover {
+    background: #0ea5e9;
+}
+
+.ae-btn-light {
+    background: #f1f5f9;
+    color: #0f172a;
+}
+
+.ae-btn-light:hover {
+    background: #e2e8f0;
+}
+
+/* ===========================
+   Table
+=========================== */
+.ae-table-wrap {
+    overflow-x: auto;
+}
+
+.ae-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.ae-table th,
+.ae-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid #e5e7eb;
+    text-align: left;
+}
+
+.ae-table thead th {
+    background: #f8fafc;
+    font-weight: 600;
+    color: #334155;
+    /* Slate-700 */
+}
+
+.ae-table tbody tr:nth-child(even) {
+    background: #f9fafb;
+}
+
+.ae-table tbody tr:hover {
+    background: #f1f5f9;
+}
+
+.ae-col-actions {
+    width: 120px;
+    text-align: center;
+}
+
+/* ===========================
+   Action Buttons
+=========================== */
+.ae-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+}
+
+.ae-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 32px;
+    width: 36px;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+    background: #fff;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.ae-icon-btn:hover {
+    background: #f8fafc;
+}
+
+.ae-icon-btn.danger {
+    color: #ef4444;
+    border-color: #fecaca;
+}
+
+.ae-icon-btn.danger:hover {
+    background: #fee2e2;
+}
+
+/* ===========================
+   Empty / Error States
+=========================== */
+.ae-empty {
+    text-align: center;
+    color: #64748b;
+    font-style: italic;
+    padding: 20px;
+}
+
+.ae-error {
+    padding: 16px;
+    background: #fff7ed;
+    color: #9a3412;
+    border: 1px solid #fdba74;
+    border-radius: 8px;
+}
